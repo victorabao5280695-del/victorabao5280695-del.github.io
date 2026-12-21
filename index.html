@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuming Zhuang · 庄宇铭 | Beihang University</title>
+<meta name="description" content="Yuming Zhuang (庄宇铭), Beihang University. Research on memory, tool use and reinforcement learning for language model agents. Papers, experience and code.">
+<meta name="author" content="Yuming Zhuang">
+<meta name="theme-color" content="#fcfbf7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23185b56'/%3E%3Cpath d='M5 10l7 10 7-10M12 19v12M21 11h12L20 29h14' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Yuming Zhuang","alternateName":"庄宇铭","affiliation":{"@type":"CollegeOrUniversity","name":"Beihang University"},"sameAs":["https://github.com/victorabao5280695-del"],"knowsAbout":["Language model agents","Reinforcement learning","Agent memory"]}</script>
+<script>try{let l=localStorage.getItem('lang');if(l==='zh'){document.documentElement.dataset.lang=l;document.documentElement.lang='zh-CN'}document.documentElement.dataset.mode=localStorage.getItem('mode')||'light'}catch{}</script>
+<style>:root{--bg:#fcfcf9;--ink:#172f33;--body:#344346;--muted:#53696b;--rule:#dce3df;--accent:#086b64;--copper:#cb6843;--inset:#eff4f0;--serif:Georgia,'Times New Roman','Songti SC','Noto Serif CJK SC',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif;color-scheme:light}
+:root[data-mode=dark]{--bg:#112122;--ink:#f0f5ed;--body:#d4ded9;--muted:#b1c5c4;--rule:#304647;--accent:#89d8c8;--copper:#ef9874;--inset:#1b3130;color-scheme:dark}
+[data-lang=en] [lang=zh-CN],[data-lang=zh] [lang=en],[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{scroll-padding-top:94px}
+body{background:var(--bg);color:var(--body);font:16px/1.61 var(--sans);margin:0}
+a,button{color:var(--accent);text-decoration:none;transition:color .18s}
+button{background:none;cursor:pointer;padding:0;border:0;font:inherit}
+a:hover,button:hover{color:var(--copper)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+.wrap{width:min(1060px,88%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.topbar,nav,.settings,.contacts,.actions,footer .wrap{display:flex;align-items:center}
+.topbar{height:74px;gap:30px}
+.mark{width:55px;display:flex;margin-right:auto}
+nav{gap:30px}
+nav a,.settings button{color:var(--body);font-size:15px}
+nav a{padding:9px 0;position:relative}
+nav a.current{color:var(--accent)}
+nav a.current:after{content:"";position:absolute;height:2px;background:currentColor;left:0;bottom:2px;width:100%}
+.settings{border-left:1px solid var(--rule);padding-left:25px;gap:19px}
+.settings button{height:30px;display:inline-flex;align-items:center;font-size:14px}
+.ico{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;flex:none}
+#mode .ico{width:19px;height:19px}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3,b,strong{color:var(--ink)}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.14;letter-spacing:-.033em}
+h1{font-size:clamp(46px,4.7vw,65px);margin-bottom:22px}
+.han{display:inline-block;vertical-align:.12em;font-size:.44em;letter-spacing:.08em;color:var(--accent);margin-left:.15em}
+h2{font-size:35px;letter-spacing:-.025em;margin-bottom:23px}
+h3{font-size:19px;line-height:1.36;letter-spacing:-.014em;font-weight:600}
+h3 a{color:inherit}
+h3 a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+section{border-bottom:1px solid var(--rule);padding:38px 0}
+#about{position:relative;padding:62px 0 50px}
+.intro{width:57%;position:relative;z-index:1}
+.intro p{font-size:17px;line-height:1.66;max-width:596px}
+.intro p+p{margin-top:13px}
+.intro p a,.news a{font-weight:500;border-bottom:1px solid color-mix(in srgb,currentColor 32%,transparent)}
+#lake{position:absolute;width:47%;right:-2.8%;top:50%;transform:translateY(-51%);pointer-events:none}
+#lake svg,.fig svg{display:block;width:100%;height:auto}
+.contacts{gap:24px;margin-top:25px;flex-wrap:wrap;row-gap:12px}
+.contacts a,.actions a,.actions button,.details button{display:inline-flex;align-items:center;gap:7px;font-weight:500}
+.contacts a{font-size:15px}
+#news{padding:31px 0 33px;display:grid;grid-template-columns:19% 1fr}
+.news{padding:0;list-style:none;display:grid;gap:12px;font-size:15.5px}
+.news li{display:grid;grid-template-columns:108px 1fr}
+time,.date{font-size:14px;letter-spacing:.01em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:25px}
+.news li{position:relative}
+.news li:before{content:"";position:absolute;left:-22px;top:10px;background:var(--accent);width:6px;height:6px;border-radius:50%}
+.news li:first-child:before{background:var(--copper)}
+.paper{display:grid;grid-template-columns:23% 1fr;gap:35px;padding:28px 0;border-bottom:1px solid var(--rule);align-items:center}
+.paper:first-of-type{padding-top:5px}
+.paper:last-child{padding-bottom:0;border:0}
+.fig{border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+[data-mode=dark] .fig{filter:brightness(.84)}
+.venue{font-size:13px;letter-spacing:.035em;font-weight:650;color:var(--accent);margin-bottom:7px}
+.authors,.project p,.job p{font-size:15px;line-height:1.55}
+.authors{margin-top:7px;color:var(--muted)}
+sup{line-height:0}
+small{white-space:nowrap}
+.actions{gap:21px;font-size:14px;margin-top:11px;flex-wrap:wrap;row-gap:4px}
+.actions button,.actions a{gap:5px;padding:3px 0}
+.actions button svg{width:14px}
+[aria-expanded=true] .ico{transform:rotate(180deg)}
+.details{background:var(--inset);padding:16px 19px;margin-top:13px;border-radius:6px;font-size:15px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin:10px 0 0;line-height:1.6}
+.info{min-width:0}
+.job{display:grid;grid-template-columns:19% 1fr}
+.job+.job{margin-top:25px}
+.job p,.project p{margin-top:5px;max-width:720px}
+.job p+p,.project p{color:var(--muted)}
+.project{display:grid;grid-template-columns:35% 1fr;gap:25px;align-items:baseline;padding:15px 0}
+.project+.project{border-top:1px solid var(--rule)}
+.project h3{font-size:17px}
+.project .ico{width:16px;height:16px;margin-left:6px;vertical-align:-.12em;color:var(--accent)}
+#projects h2{margin-bottom:8px}
+footer .wrap{justify-content:space-between;color:var(--muted);font-size:14px;padding:25px 0 45px}
+[data-lang=zh] h2{font-size:30px;font-weight:600;letter-spacing:.02em}
+[data-lang=zh] .intro p{line-height:1.95}
+[data-lang=zh] .news li{grid-template-columns:122px 1fr}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(max-width:980px){.wrap{width:90%}.intro{width:60%}.intro p{font-size:16px}#lake{width:43%;right:-2%}.paper{gap:22px}.contacts{gap:16px}.contacts a{font-size:14px}.topbar,nav{gap:22px}}
+@media(max-width:760px){
+html{scroll-padding-top:104px}.topbar{height:auto;display:grid;grid-template-columns:1fr auto;gap:0;padding-top:10px}.mark{width:42px}.settings{border:0;gap:23px}nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:6px}nav a{font-size:14px}nav a.current:after{bottom:-1px}
+#about{padding:32px 0 0}.intro{width:100%}.intro p{max-width:100%}h1{font-size:clamp(32px,9.3vw,49px);margin-bottom:17px}
+#lake{width:min(100%,460px);position:relative;transform:none;top:auto;right:auto;margin:-8px auto 0}
+.contacts{margin-top:19px;gap:17px}.contacts a{gap:5px}
+h2{font-size:30px;margin-bottom:17px}section{padding:28px 0}#news{display:block;padding:25px 0}.news li,[data-lang=zh] .news li{grid-template-columns:1fr;gap:1px;padding-left:16px}.news li:before{left:0}.news{gap:14px;font-size:15px}.paper{display:block;padding:23px 0}.fig{max-width:164px;width:39%;margin-bottom:14px}
+h3{font-size:18px}.actions{gap:17px}.authors{font-size:14px}.job,.project{display:block}.date{margin-bottom:5px}.project{padding:13px 0}.venue{font-size:12px}.job+.job{margin-top:19px}.contacts{row-gap:9px}
+}
+@media(max-width:379px){.contacts{gap:12px}.contacts a,nav a{font-size:13px}.actions{gap:11px;font-size:13px}}
+@media print{header,footer,#lake,.fig,.actions,.details{display:none}section{padding:12px 0}.wrap,.intro{width:100%}.paper{display:block;break-inside:avoid}body{background:white;color:black}#about{padding:0}}
+</style>
+</head>
+<body id="top">
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M5 21V3h9l5 5v13zm9-18v6h5M9 13h6m-6 4h5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-2 16"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8A11.5 11.5 0 0 0 8.4 23.2c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a12 12 0 0 1 6 0c2.3-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.5 5.8.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+</defs></svg>
+<header><div class="wrap topbar">
+<a class="mark" aria-label="Yuming Zhuang" href="#top"><svg viewBox="0 0 66 42" aria-hidden="true"><path fill="currentColor" d="M1 5h9l10 15 10-15h6L22 25v12h-7V25ZM39 5h22L37 33h20l-3 4H27L51 9H36z"/><circle cx="61" cy="34" r="3.5" fill="var(--copper)"/></svg></a>
+<nav><a href="#about"><span lang="en">About</span><span lang="zh-CN">简介</span></a><a href="#publications"><span lang="en">Publications</span><span lang="zh-CN">论文</span></a><a href="#experience"><span lang="en">Experience</span><span lang="zh-CN">经历</span></a><a href="#projects"><span lang="en">Projects</span><span lang="zh-CN">项目</span></a></nav>
+<div class="settings"><button id="language" aria-label="Switch language / 切换语言"><span lang="en">中文</span><span lang="zh-CN">EN</span></button><button id="mode" aria-label="Toggle color scheme / 切换深浅色"><svg class="ico"><use href="#i-moon"/></svg></button></div>
+</div></header>
+<main class="wrap">
+<section id="about">
+<div class="intro">
+<h1>Yuming Zhuang <span class="han">庄宇铭</span></h1>
+<div lang="en">
+<p>I’m an undergraduate at <a href="https://www.buaa.edu.cn/">Beihang University</a> and a research intern in the <a href="https://agentic-intelligence-lab.org/team/">Agentic Intelligence Lab</a> at the University of Hong Kong, led by Prof. Jiayu Chen.</p>
+<p>I study how language model agents use memory and learn from feedback. When should an agent reuse a past strategy? How can it learn which decisions mattered after a long sequence of actions?</p>
+</div>
+<div lang="zh-CN"><p>我是庄宇铭，<a href="https://www.buaa.edu.cn/">北京航空航天大学</a>中法航空学院本科生，目前在香港大学陈佳玉老师带领的 <a href="https://agentic-intelligence-lab.org/team/">Agentic Intelligence Lab</a> 做科研实习。</p>
+<p>我研究大模型智能体如何使用记忆并从反馈中学习。智能体在什么情况下应该复用过去的经验？当任务结束后才得到反馈时，怎样找出真正影响结果的决策？</p></div>
+<div class="contacts">
+<a href="mailto:ZYMvictor@buaa.edu.cn"><svg class="ico"><use href="#i-mail"/></svg>ZYMvictor@buaa.edu.cn</a>
+<a href="https://github.com/victorabao5280695-del"><svg class="ico"><use href="#i-git"/></svg>GitHub</a>
+<a href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNiAwIFIgL0Y0IDcgMCBSIC9GNSAyMCAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL1RpbWVzLVJvbWFuIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKG1haWx0bzpaWU12aWN0b3JAYnVhYS5lZHUuY24pCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgNDQzLjA4NTYgNzk3Ljg4OTggNTUzLjI3NTYgODA5Ljg4OTggXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vZ2l0aHViLmNvbS92aWN0b3JhYmFvNTI4MDY5NS1kZWwpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgMzk5Ljg2NTYgNzgxLjg4OTggNTUzLjI3NTYgNzkzLjg4OTggXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0Jhc2VGb250IC9UaW1lcy1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZCAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjQgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago4IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL2FnZW50aWMtaW50ZWxsaWdlbmNlLWxhYi5vcmcvdGVhbS8pCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgNDIgNjM0Ljg4OTggMzI2LjIxOCA2NDcuODg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKOSAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9hcnhpdi5vcmcvYWJzLzI2MTIuMjQ3MzApCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgNDIgNTM0Ljg4OTggNDEzLjA0MSA1NDcuODg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKMTAgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vYXJ4aXYub3JnL2Ficy8yNjEyLjI0NzMwKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDEwMy40ODE2IDUwNS44ODk4IDE3OC43MjY0IDUxNy40ODk4IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iagoxMSAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9naXRodWIuY29tL3ZpY3RvcmFiYW81MjgwNjk1LWRlbC9UMi1DYWNoZSkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAxOTIuNzI2NCA1MDUuODg5OCAyMTUuNjcwNCA1MTcuNDg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKMTIgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vYXJ4aXYub3JnL2Ficy8yNjEyLjMwNzc5KQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDQyIDQ3Ni44ODk4IDQ3MC40MjggNDg5Ljg4OTggXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjEzIDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL2FyeGl2Lm9yZy9hYnMvMjYxMi4zMDc3OSkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyA0MiA0NjEuODg5OCAyNzEuMjI5IDQ3NC44ODk4IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iagoxNCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9hcnhpdi5vcmcvYWJzLzI2MTIuMzA3NzkpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgMjAxLjExMzYgNDMyLjg4OTggMjc2LjM1ODQgNDQ0LjQ4OTggXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjE1IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL2dpdGh1Yi5jb20vdmljdG9yYWJhbzUyODA2OTUtZGVsL1dlcm5pY2tlLU1peGluZykKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAyOTAuMzU4NCA0MzIuODg5OCAzMTMuMzAyNCA0NDQuNDg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKMTYgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vYXJ4aXYub3JnL2Ficy8yNjA4LjA4NjkxKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDQyIDQwMy44ODk4IDUxOS4zODkgNDE2Ljg4OTggXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjE3IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL2FyeGl2Lm9yZy9hYnMvMjYwOC4wODY5MSkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyA0MiAzODguODg5OCA5Mi43NDMgNDAxLjg4OTggXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjE4IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL2FyeGl2Lm9yZy9hYnMvMjYwOC4wODY5MSkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAxMDMuNDgxNiAzNDUuODg5OCAxNzguNzI2NCAzNTcuNDg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKMTkgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vZ2l0aHViLmNvbS9BZ2VudGljLUludGVsbGlnZW5jZS1MYWIvRW5lcmd5QnJpZGdlKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDE5Mi43MjY0IDM0NS44ODk4IDIxNS42NzA0IDM1Ny40ODk4IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iagoyMCAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1PYmxpcXVlIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GNSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjIxIDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL2dpdGh1Yi5jb20vdmljdG9yYWJhbzUyODA2OTUtZGVsL21pbmktcXdlbikKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyA0MiAyNzQuODg5OCA5NC41MTA1IDI4Ny4zODk4IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iagoyMiAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9naXRodWIuY29tL3ZpY3RvcmFiYW81MjgwNjk1LWRlbC9FbmVyZ3lCcmlkZ2UtUm9sZVBsYXkpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgNDIgMjIxLjg4OTggMTYxLjYxNiAyMzQuMzg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKMjMgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vaDNpLmJ1YWEuZWR1LmNuL2luZm8vMTI1My80MTY3Lmh0bSkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyA0MiAxNDAuODg5OCA0NzEuMjUyNSAxNTMuMTg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKMjQgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vZ2l0aHViLmNvbS92aWN0b3JhYmFvNTI4MDY5NS1kZWwvLXJlY29kLWx1Yy1zY2llbnRpZmljLWltYWdlLWZvcmdlcnktZGV0ZWN0aW9uKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDQyIDEwMi44ODk4IDMxNC40NjU5IDExNS4xODk4IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iagoyNSAwIG9iago8PAovQW5ub3RzIFsgNCAwIFIgNSAwIFIgOCAwIFIgOSAwIFIgMTAgMCBSIDExIDAgUiAxMiAwIFIgMTMgMCBSIDE0IDAgUiAxNSAwIFIgCiAgMTYgMCBSIDE3IDAgUiAxOCAwIFIgMTkgMCBSIDIxIDAgUiAyMiAwIFIgMjMgMCBSIDI0IDAgUiBdIC9Db250ZW50cyAyOSAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAyOCAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgCiAgL1RyYW5zIDw8Cgo+PiAvVHlwZSAvUGFnZQo+PgplbmRvYmoKMjYgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyAyOCAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjI3IDAgb2JqCjw8Ci9BdXRob3IgKFl1bWluZyBaaHVhbmcpIC9DcmVhdGlvbkRhdGUgKEQ6MjAwMDAxMDEwMDAwMDArMDAnMDAnKSAvQ3JlYXRvciAoYW5vbnltb3VzKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAwMDAxMDEwMDAwMDArMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAodW5zcGVjaWZpZWQpIC9UaXRsZSAoWXVtaW5nIFpodWFuZyB8IEN1cnJpY3VsdW0gVml0YWUpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKMjggMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyAyNSAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjI5IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDIxNjkKPj4Kc3RyZWFtCkdhdTBEPj5zOTsmOldlRGxza0FoRUdiTGVwWlpXTUQ6PE1KU0pIcXJgRSFWWltNMHU7Pl5sV1NhYWxEXyVQW1lkMVBvVy5oOjpmZl4+MmNoNTVrYFIxVHBlJTdlI0BaSjpQRkshXlltOTBfdS5SVUZqZWYjPmw9ZyhZR25zXlUiJl1KWFVKZTxzWEpuSTNoUlEwQXRZb0JmZE4jJU1FXDZhOUY+dWk4J2cjXDx0Ly9iWVUkQiYjOCM5cVRIVjRLLDlZKC01aCY6ajVuUUkjMztsP1lUP3IuNkktYWwkKUNfNG5vOSs6PmsjQ2xsTDIhT2U3NDQmRXEqYUtUbGxLIj9cPD1aQ1didDIpMS9vcTR1PklmUiooZClyJDczdCJZOEtFNnFndSRYVzNvZGMpQWN0XmRaS15lJFhvQG4uaC4ka2BlQFpkM21rO1ctJlYjPF83RTk8InR1QihERWNnPG9MZmQ2a2IwVUQ4OjReKid0NEsoXkhPPyUiaFE9cWg8LitjIjAhJD9MIjpTWnAraEoxbDklQSM2VzBTUy9jRWwkIV88UkI4KzlgUG1aTTFvTE5gR0k8VmxKZHE+RzcrOik1OnEiIVEsclA5dS8qUURgWjNWWGNtSmdudDFScylSTTRiUDglPGIqR3BEc1FZQVJoa2QqJ1xNP3VtUztGVExlZ0EkX2UxNFxBSTk3QmZfKGNyMihMPDlHTkc+W1AqKSRhKy8zLlhXYj5nU2JuKWU7P19UbjYiamMvS0p0ZDo0Im9EY08iXy5tWmQ9WUBNQUgrbkxKT25PJW5FLFFQVGtkdShSZT5TUGszWz09OWIyRFs+Z1ZuaFBmMjVaWWpaKGInWlhuPkNFXHRdaT9MbkxobThEalJbMjlPLjEnNSRbVlxWITtIZ0U0akFSIUsmcClpXGQ+WUlVIycnZDssYmpeYj5VU0dLW1FHJFQwKzcwaWcoRV1qS2M9LTwjVjRvRFhAcE9qSVk3IWVRJTFCTDZUQStlaWtdOCZEW2BAbU0lMFhXPktdKTA/KDlnWEIoQl05R2BBbEI3KixkcEFkVGxEJ2s8XjQhSyJwUmRVbGRrOTRQRyNnTzFKUGM4P2RiW0YuSz1AM1RjRnJ0OHVbL14uYS4hIyVucWNCTmxGZ2E2WiYiaWZzdWZ1ZURyOm9UU1dYPWtxNyU6YEZHMGRgMjA1VkJJMG9yNnFPY3VDKCxyPlRuMl1XYTxWTUc5SVlsZ3FeSkFESD4uLjRecnFfNkZsRV1bOyQnPiNyV149O2VTTnEuPz1dZ0lyR2lPRyo3TUJnLSNLVGloQkRkL2wyR21RZi80TC8iWGgwT0BqKiw2VWddblIyWkA3ckktKyMiXDVPOkxqWForRTduSG9ia08qMFRzXUJoLD9LM2FaKDdZZm4wQkpNWmVCJDN1KCY5Z0wpNjZdX0k/QXIzUmJjZ1k1NiQ8NSNOInEvPlNNKyp1PFc4Q2kyY29udEllT3NEMDtlaG0kMkVKNjVCOEo4LztnO085XCd1WT40QWw3ODNuQ3Elc1Y2LT9xLVJyQEFoM0ElNy9fMSQ6cSVaKyZmPSI1PzBPIiRPYS44OlwkJUxJMlMsVnRdKSJNSj4zNVZsSjg8WyovcUBnaTprQzZUYD5BS1g6R3QxJlonR1daMUhzWF5hJ3FAYzdndE5xbjc9dXMycnUkOy9rMEldLlFkKnU6W2dfSS1kODpgdDVXIyxgVWp0WkxkOzlkbzMzKSp0WTwpYi1uSDFFTUUlIm9daFNPVSZWZU9fQVgzQz1UKSMlTGE8VGRLWWomVjYwOSUiMzhVKydqQk5ib0lcV3JDWFZySClDLVJ0a0JyP2ZaUCZfcSpwWldmUkMzbU5DKSUtMHUwcEZXIyJfWzxlKmpQJFJaNjAwQU9pZDZsVlthIkxCRG1jKC8/V3NAaFNQMkJQVChTaEpTNmhXL2hVWEIyXys2JUo3ZlEvOCxKLjRtREpbMGM7bHVRZ1BgKiRMWjdHZyJfXkgoViEhRDA8dEBBI0xpMHU7OW4xcWgwJGdSQ19ON2ZSc0A9bj9XJzI0Vk1cNic7RS1RQmE9LyYjbzlIYGwqcyEoQzhDdFdCc2pQMFI5bD5bIVFMYFRRNDZecHQuXENrSTVTWSxocHUxLkpYcGQ/SlhHImx1QDVuSispJ1liUC5Hck03PDpDTTU3OSElXzlJOFQ7c1QiJSs7I2wyQlsmS2g4YV0jPTdhanM9PkxCR3BnRWlKJFxPa2FeKVBnTWhVSHBpRSotQ2JOVj1lWzs+NGtUZ2ZOaiJXaE1NS1okYSRkW3FhUFc+WDA1ZUVhRTg5ZlgpUkFPQ1BVY11YWCNKaFhPb0NtY1FOX0tVWmBaU0ItbGRPJVwzI25yaV5HYiVSMmVRVk91XlY4OVJuNicjKkVGSCtRJEZKUEUhKE9ZND9eLEBSUipvUSMkXCFkZ2gqMlw9YDxBbVwmVjBZIzZLIkg8MGBOVC9jMEFvcEFncl51U0NrSlpEVFJMdCc2L2FpXjklUEh0cjBBb0ZJOjMiYWwkLkJISCozS0gyL101R1EuO0RUZ2dUWzJoMnI3aGlRUUZpZWVPOF4ocXBwbTI1Om5GJTUyXnNgbSgrR1JbMyYwLEZtREMsOVZeXCNKajtCOj46JSkwZCYhJChYIy9HQD0oPkpQMFksTFspU10uTVlcJm1HcVFwXlglVz1WVnBnZ0YuNTEnK2BLMWhBbShtRF1tMTs9YGs9THElZktHPTJiJkJXJV9gNzcqKXRUcShfWTdrJzg1cFJjJkhcPSpCa2pcaDVxZzV1Qj0iVlNCVWIwdVVNbyQrYCI+Yk5rdDJTWlo+JDZgUFZUXzBXLE4qNDAzUUJQM1lcJklqOmNBLiRYcEcmKF1+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDMwCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTMzIDAwMDAwIG4gCjAwMDAwMDAyNDAgMDAwMDAgbiAKMDAwMDAwMDM0OSAwMDAwMCBuIAowMDAwMDAwNTI5IDAwMDAwIG4gCjAwMDAwMDA3MjEgMDAwMDAgbiAKMDAwMDAwMDgyOSAwMDAwMCBuIAowMDAwMDAwOTQxIDAwMDAwIG4gCjAwMDAwMDExMjggMDAwMDAgbiAKMDAwMDAwMTMwNSAwMDAwMCBuIAowMDAwMDAxNDkwIDAwMDAwIG4gCjAwMDAwMDE2OTIgMDAwMDAgbiAKMDAwMDAwMTg3MCAwMDAwMCBuIAowMDAwMDAyMDQ4IDAwMDAwIG4gCjAwMDAwMDIyMzMgMDAwMDAgbiAKMDAwMDAwMjQ0MiAwMDAwMCBuIAowMDAwMDAyNjIwIDAwMDAwIG4gCjAwMDAwMDI3OTcgMDAwMDAgbiAKMDAwMDAwMjk4MiAwMDAwMCBuIAowMDAwMDAzMTkxIDAwMDAwIG4gCjAwMDAwMDMzMDcgMDAwMDAgbiAKMDAwMDAwMzUwMyAwMDAwMCBuIAowMDAwMDAzNzExIDAwMDAwIG4gCjAwMDAwMDM5MDAgMDAwMDAgbiAKMDAwMDAwNDEzMyAwMDAwMCBuIAowMDAwMDA0NDc2IDAwMDAwIG4gCjAwMDAwMDQ1NDYgMDAwMDAgbiAKMDAwMDAwNDgzNiAwMDAwMCBuIAowMDAwMDA0ODk3IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDEyZTU3MzVjOWE4MDg3YWZjMTg0ODNjZDM0NGRjOTNhPjwxMmU1NzM1YzlhODA4N2FmYzE4NDgzY2QzNDRkYzkzYT5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gMjcgMCBSCi9Sb290IDI2IDAgUgovU2l6ZSAzMAo+PgpzdGFydHhyZWYKNzE1OAolJUVPRgo=" download="Yuming_Zhuang_CV.pdf"><svg class="ico"><use href="#i-doc"/></svg><span lang="en">CV</span><span lang="zh-CN">英文简历</span></a>
+</div></div>
+<div id="lake" aria-hidden="true"></div>
+</section>
+<section id="news">
+<h2><span lang="en">News</span><span lang="zh-CN">近况</span></h2>
+<ul class="news">
+<li><time datetime="2026-12"><span lang="en">Dec 2026</span><span lang="zh-CN">2026 年 12 月</span></time><div lang="en">Preprints of <a href="https://arxiv.org/abs/2612.24730">T²-Cache</a> and <a href="https://arxiv.org/abs/2612.30779">Wernicke-Mixing</a> are now on arXiv.</div><div lang="zh-CN"><a href="https://arxiv.org/abs/2612.24730">T²-Cache</a> 和 <a href="https://arxiv.org/abs/2612.30779">Wernicke-Mixing</a> 的预印本已在 arXiv 公开。</div></li>
+<li><time datetime="2026-11"><span lang="en">Nov 2026</span><span lang="zh-CN">2026 年 11 月</span></time><div lang="en"><b>AAAI 2027</b> accepted our papers on agent memory, controlled language generation and household energy management.</div><div lang="zh-CN">我们关于智能体记忆、可控语言生成和家庭能源管理的三篇论文获 <b>AAAI 2027</b> 接收。</div></li>
+<li><time datetime="2025-12"><span lang="en">Dec 2025</span><span lang="zh-CN">2025 年 12 月</span></time><div lang="en">Our team won <a href="https://h3i.buaa.edu.cn/info/1253/4167.htm">national first prize</a> for a digitally controlled Michelson interferometer with an AI teaching assistant.</div><div lang="zh-CN">团队凭借“可回溯式数控迈克尔逊干涉仪及 AI 智能体辅助教学”获全国大学生物理实验竞赛（创新）<a href="https://h3i.buaa.edu.cn/info/1253/4167.htm">国家级一等奖</a>。</div></li>
+</ul></section>
+<section id="publications"><h2><span lang="en">Selected Publications</span><span lang="zh-CN">代表论文</span></h2>
+<article class="paper" id="paper-0">
+ <div class="fig" aria-hidden="true"><svg viewBox="0 0 240 139" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".8" fill="#bfd9ce"/></pattern></defs>
+<rect width="240" height="139" fill="#e9f3ef"/><rect width="240" height="139" fill="url(#dots)"/>
+<g fill="none" stroke-width="1.8" stroke="#76aba1"><path d="M66 70C91 70 85 29 109 29H137L170 50M66 70H127M66 70C91 70 85 111 110 111H150L170 92" stroke-dasharray="4 4"/>
+<path d="M66 70H122Q130 70 137 64L167 43H199" stroke="#12635e" stroke-width="3"/>
+<g fill="#fff"><circle cx="108" cy="29" r="6"/><circle cx="109" cy="111" r="6"/><circle cx="151" cy="110" r="6"/><circle cx="168" cy="43" r="6" stroke="#12635e"/><g stroke="#276563" stroke-width="1.6"><rect x="22" y="43" width="36" height="43" rx="4"/><rect x="28" y="49" width="36" height="43" rx="4"/><rect x="34" y="55" width="36" height="43" rx="4"/><path d="M41 67H62M41 75H62M41 83H55"/></g></g>
+<path d="M126 57l13 13-13 13-13-13z" fill="#e0784c" stroke="#fff"/><circle cx="201" cy="43" r="14" fill="#12635e" stroke="none"/><path d="m194 43 5 5 9-10" stroke="#fff" stroke-width="2.7"/></g></svg>
+</div>
+ <div class="info"><div class="venue">AAAI 2027</div>
+ <h3><a href="https://arxiv.org/abs/2612.24730">T²-Cache: Selective Procedural Memory Intervention for Search Agents</a></h3><p class="authors"><strong>Yuming Zhuang</strong>, Chuyu Fang, Yiqi Tong, Yiming Zhu, Wei Guo, Fuzhen Zhuang</p>
+ <div class="actions"><a href="https://arxiv.org/pdf/2612.24730"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>PDF</a><a href="https://github.com/victorabao5280695-del/T2-Cache"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><span lang="en">Code</span><span lang="zh-CN">代码</span></a>
+ <button aria-expanded="false" aria-controls="notes0"><span lang="en">Summary</span><span lang="zh-CN">概述</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
+ <button aria-expanded="false" aria-controls="bib0">BibTeX<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button></div>
+ <div class="details" hidden id="notes0"><span lang="en">A search agent can retrieve a relevant strategy and still get the answer wrong by following it. We train a selector on 90,000 paired runs to decide when to use a strategy and when to skip it. On four multi-hop benchmarks, exact match rises from 25.1% to 32.0% for a 3B agent and from 32.5% to 38.1% for a 7B agent.</span><span lang="zh-CN">检索到的经验即使与问题相关，也可能把搜索智能体带偏。我们用 9 万组成对轨迹训练选择器，判断何时采用经验、何时跳过。在四个多跳问答基准上，3B 模型的平均精确匹配率从 25.1% 提高到 32.0%，7B 模型从 32.5% 提高到 38.1%。</span></div>
+ <div class="details" hidden id="bib0"><button class="copy" data-copy="ref0"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span lang="en">Copy citation</span><span lang="zh-CN">复制引用</span></button><pre id="ref0">@misc{zhuang2026t2cache,
+  title = {{T$^2$-Cache: Selective Procedural Memory Intervention for Search Agents}},
+  author = {Yuming Zhuang and Chuyu Fang and Yiqi Tong and Yiming Zhu and Wei Guo and Fuzhen Zhuang},
+  year = {2026},
+  eprint = {2612.24730},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2612.24730}
+}</pre></div></div></article><article class="paper" id="paper-1">
+ <div class="fig" aria-hidden="true"><svg viewBox="0 0 240 139" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="139" fill="#f8eee3"/>
+<g stroke="#9c7653" stroke-width="1.6" fill="#fffdf8"><path d="M32 30h115q9 0 9 9v30q0 9-9 9H57L35 92V78q-10 0-10-9V39q0-9 7-9Z"/>
+<path stroke="#13655b" stroke-width="2" d="M92 61h113q9 0 9 9v32q0 8-9 8v13l-21-13H92q-9 0-9-8V70q0-9 9-9Z"/></g>
+<g stroke-linecap="round" stroke-width="4.8"><path stroke="#b78762" d="M42 46h18m10 0h39m10 0h17M42 59h26"/><path stroke="#22857b" d="M99 78h21m27 0h13m10 0h26M99 92h8m10 0h29m30 0h12"/><path stroke="#d57948" d="M130 78h7m19 14h10"/></g></svg>
+</div>
+ <div class="info"><div class="venue">AAAI 2027 · AI for Social Impact</div>
+ <h3><a href="https://arxiv.org/abs/2612.30779">Anchoring Meaning, Controlling Linguistic Realization: Healthy-Control Mixing for Wernicke-Associated Transcript Generation</a></h3><p class="authors"><strong>Yuming Zhuang</strong>, Jingyu Zhang, Lingxi Fan</p>
+ <div class="actions"><a href="https://arxiv.org/pdf/2612.30779"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>PDF</a><a href="https://github.com/victorabao5280695-del/Wernicke-Mixing"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><span lang="en">Code</span><span lang="zh-CN">代码</span></a>
+ <button aria-expanded="false" aria-controls="notes1"><span lang="en">Summary</span><span lang="zh-CN">概述</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
+ <button aria-expanded="false" aria-controls="bib1">BibTeX<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button></div>
+ <div class="details" hidden id="notes1"><span lang="en">How can a model vary the linguistic form of a response while preserving its meaning? Under a fixed training budget, replacing 20% of Wernicke-labeled transcripts with healthy controls improved content preservation and separation between the two conditions. We tested the finding across three model families and with blinded speech-language pathologists.</span><span lang="zh-CN">模型能否改变回答的语言形式，同时保留原意？在训练预算相同的情况下，把 20% 的韦尼克失语症标注语料替换为健康对照语料，改善了内容保留和两种语言条件的区分度。我们在三个模型家族上验证了这一结果，并邀请言语语言治疗师开展盲评。</span></div>
+ <div class="details" hidden id="bib1"><button class="copy" data-copy="ref1"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span lang="en">Copy citation</span><span lang="zh-CN">复制引用</span></button><pre id="ref1">@misc{zhuang2026anchoring,
+  title = {{Anchoring Meaning, Controlling Linguistic Realization: Healthy-Control Mixing for Wernicke-Associated Transcript Generation}},
+  author = {Yuming Zhuang and Jingyu Zhang and Lingxi Fan},
+  year = {2026},
+  eprint = {2612.30779},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2612.30779}
+}</pre></div></div></article><article class="paper" id="paper-2">
+ <div class="fig" aria-hidden="true"><svg viewBox="0 0 240 139" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="139" fill="#e8eff5"/><circle cx="175" cy="40" r="16" fill="#e89a62"/>
+<g stroke="#315876" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M14 108h212M89 108l21-82 19 82M92 97l31-20-20-21 11-12M125 97 97 77l20-21-12-12M84 46h52l-26-20zM79 62h62l-31-15z"/>
+<path d="M14 66Q57 86 84 46M136 46q30 25 90 10M141 62q36 22 85 9" stroke-width="1"/>
+<path d="M30 108V84l18-15 18 15v24M158 108V86l20-15 20 15v22" fill="#f9fcfc"/><path d="M24 88l24-20 24 20M152 89l26-20 26 20" stroke-width="4"/><path d="M44 108V94h8v14M173 108V94h9v14" fill="#eb9b65"/></g></svg>
+</div>
+ <div class="info"><div class="venue">AAAI 2027</div>
+ <h3><a href="https://arxiv.org/abs/2608.08691">EnergyBridge: Benchmarking Household Energy Management, User Participation, and Grid Flexibility</a></h3><p class="authors">Xudong Wu<sup>*</sup>, Zeqing Wu<sup>*</sup>, Jiarui Zhang, Xuhao Fan, Ziang Ding, <strong>Yuming Zhuang</strong>, Mingqi Yuan, Yilun Du, Hongjie Jia, Yunfei Mu, Jiayu Chen <small>(* <span lang="en">Equal contribution</span><span lang="zh-CN">共同第一作者</span>)</small></p>
+ <div class="actions"><a href="https://arxiv.org/pdf/2608.08691"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>PDF</a><a href="https://github.com/Agentic-Intelligence-Lab/EnergyBridge"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><span lang="en">Code</span><span lang="zh-CN">代码</span></a>
+ <button aria-expanded="false" aria-controls="notes2"><span lang="en">Summary</span><span lang="zh-CN">概述</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
+ <button aria-expanded="false" aria-controls="bib2">BibTeX<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button></div>
+ <div class="details" hidden id="notes2"><span lang="en">EnergyBridge tests how agents coordinate household energy use with grid requests. The benchmark brings user participation into the decision loop, so a plan must account for what residents will accept as well as energy costs and the needs of the grid.</span><span lang="zh-CN">EnergyBridge 评测智能体如何协调家庭用电与电网需求。用户可以参与决策，因此计划既要考虑用电成本和电网调度需求，也要考虑住户是否愿意接受。</span></div>
+ <div class="details" hidden id="bib2"><button class="copy" data-copy="ref2"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span lang="en">Copy citation</span><span lang="zh-CN">复制引用</span></button><pre id="ref2">@misc{wu2026energybridge,
+  title = {{EnergyBridge: Benchmarking Household Energy Management, User Participation, and Grid Flexibility}},
+  author = {Xudong Wu and Zeqing Wu and Jiarui Zhang and Xuhao Fan and Ziang Ding and Yuming Zhuang and Mingqi Yuan and Yilun Du and Hongjie Jia and Yunfei Mu and Jiayu Chen},
+  year = {2026},
+  eprint = {2608.08691},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2608.08691}
+}</pre></div></div></article>
+</section>
+<section id="experience"><h2><span lang="en">Experience &amp; Education</span><span lang="zh-CN">经历与教育</span></h2>
+<article class="job"><div class="date"><span lang="en">Current</span><span lang="zh-CN">至今</span></div><div><h3><a href="https://agentic-intelligence-lab.org/team/"><span lang="en">Agentic Intelligence Lab, The University of Hong Kong</span><span lang="zh-CN">香港大学 Agentic Intelligence Lab</span></a></h3><p lang="en">Core Research Intern · Prof. Jiayu Chen</p><p lang="zh-CN">核心科研实习生 · 陈佳玉老师</p><p lang="en">I work on long-horizon decision making for household energy management, with a focus on user preferences and reinforcement learning.</p><p lang="zh-CN">围绕家庭能源管理中的长程决策，研究如何结合用户偏好与强化学习。</p></div></article>
+<article class="job"><div class="date">2023 – 2027</div><div><h3><a href="https://zfai.buaa.edu.cn/"><span lang="en">Beihang University</span><span lang="zh-CN">北京航空航天大学</span></a></h3><p lang="en">Electronic Information Engineering · Sino-French Aviation Institute</p><p lang="zh-CN">中法航空学院 · 电子信息工程</p><p lang="en">Undergraduate in Hangzhou, China. Expected graduation in June 2027.</p><p lang="zh-CN">本科在读，杭州。预计 2027 年 6 月毕业。</p></div></article>
+</section>
+<section id="projects"><h2><span lang="en">Selected Projects</span><span lang="zh-CN">开源项目</span></h2><article class="project"><h3><a href="https://github.com/victorabao5280695-del/mini-qwen">Mini Qwen<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></h3><p><span lang="en">A hands-on implementation of continued pretraining, supervised fine-tuning, reward modeling and preference optimization with Qwen2.5-0.5B.</span><span lang="zh-CN">基于 Qwen2.5-0.5B 实现继续预训练、监督微调、奖励建模和偏好优化。</span></p></article><article class="project"><h3><a href="https://github.com/victorabao5280695-del/EnergyBridge-RolePlay">EnergyBridge Role-Play<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></h3><p><span lang="en">Training and evaluating simulated residents with different preferences for household energy decisions.</span><span lang="zh-CN">训练和评测有不同用电偏好的住户模拟模型，研究家庭能源决策中的用户反馈。</span></p></article><article class="project"><h3><a href="https://github.com/victorabao5280695-del/-recod-luc-scientific-image-forgery-detection">Scientific Image Forgery Detection<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></h3><p><span lang="en">Kaggle silver medal, 14th of 1,564 teams. Localizing manipulated regions in scientific figures with DINOv2 and segmentation models.</span><span lang="zh-CN">Kaggle 银牌，1,564 支队伍中排名第 14。利用 DINOv2 和分割模型定位科研图片中的篡改区域。</span></p></article></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Yuming Zhuang</span><a href="#top"><span lang="en">Back to top</span><span lang="zh-CN">回到顶部</span> ↑</a></div></footer>
+<script>
+// A West Lake vignette drawn from layered ridgelines and ripples.
+(()=>{
+let seed=829,rand=()=>((seed=seed*16807%2147483647)/2147483647);
+const dark=()=>document.documentElement.dataset.mode==='dark';
+function render(){
+seed=829;
+const [ink,mid,sun]=dark()?['#8ec7bd','#79b3ab','#ff9768']:['#144d4e','#367b77','#df744a'];
+let s='<svg viewBox="0 0 550 365" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fade"><stop stop-opacity="0" stop-color="white"/><stop offset=".20" stop-color="white"/><stop offset=".917" stop-color="white"/><stop offset="1" stop-opacity="0" stop-color="white"/></linearGradient><mask id="wash"><rect width="550" height="365" fill="url(#fade)"/></mask></defs><g mask="url(#wash)">';
+const path=(d,color,opacity=1,fill=false,width=1)=>s+='<path d="'+d+'" fill="'+(fill?color:'none')+'" stroke="'+(fill?'none':color)+'" opacity="'+opacity+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
+const circle=(x,y,r,c,o)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+o+'"/>';
+circle(321,93,37,sun,.89);
+for(let j=0;j<4;j++){
+ const ys=[[162,136,147,111,129,87,114,129,115,148,122,103,127],[174,166,153,167,152,140,156,165,134,147,125,116,83],[158,144,163,181,159,173,185,165,153,137,152,158,125],[187,170,166,184,198,207,212,195,187,160,174,160,147]][j];
+ let d='M-5 232',tops=[];
+ for(let x=0;x<=552;x+=2){
+ let t=x/46,k=Math.min(11,Math.floor(t)),f=(1-Math.cos((t-k)*Math.PI))/2;
+ let y=(1-f)*ys[k]+f*ys[k+1]+Math.sin(.118*x+j)*2.3+Math.cos(.23*x+j)+rand()*3;
+ tops.push([x,y]);d+='L'+x+' '+y;
+ }
+ path(d+'V232H0Z',mid,[.095,.135,.205,.285][j],true);
+ for(let i=1;i<=7;i++){
+ path('M'+tops.map(([x,y])=>x+' '+(y+i*2.6+rand()*1.3)).join('L'),mid,.105,false,.6);
+ }
+}
+for(let i=0;i<195;i++){let x=rand()*540,y=196+rand()*36;path('M'+x+' '+y+'h'+(rand()*105+4),'var(--bg)',.34,false,.3+rand()*1.8)}
+for(let i=0;i<450;i++){
+ let x=rand()*548,y=234+100*Math.pow(rand(),2),o=(337-y)/103;
+ path('M'+x+' '+y+'h'+(4+rand()*50),mid,o*(.1+rand()*.35),false,.45+rand()*.7)
+}
+for(let i=0;i<62;i++){
+ let x=295+rand()*40,y=232+rand()*90;
+ path('M'+x+' '+y+'h'+(rand()*16+1),sun,.62*(1-(y-232)/105),false,1.2)
+}
+for(let i=0;i<3;i++){
+ let x=[214,239,263][i], y=[84,64,75][i];
+ path('M'+x+' '+y+'q6 -1 10 4q2 -6 9 -8',ink,.9,false,1.5)
+}
+// Pagoda and wooded shore
+s+='<g transform="translate(407 84)">';
+path('M0 -31V-3M-4 -9H4M-3 -13H3M-2 -17H2M-1 -22H1',ink,1,false,1.7);
+for(let i=0;i<5;i++){
+ let y=i*14,w=18+i*2.5,r=w*.64;
+ path('M-'+r+' '+y+'h'+2*r+'v15h-'+2*r+'Z',ink,.91,true);
+ for(let m=-2;m<=2;m++)path('M'+(m*r*.35)+' '+(y+4)+'v7','var(--bg)',.8,false,1.8);
+ path('M-'+w+' '+(y-2)+'Q-'+(w*.7)+' '+(y+2)+' 0 '+(y-10)+'Q'+(w*.7)+' '+(y+2)+' '+w+' '+(y-2)+'l-5 5H-'+(w-5)+'Z',ink,1,true);
+ path('M-'+(w-4)+' '+(y+3)+'h'+(2*w-8),'var(--bg)',.6,false,.7)
+}
+s+='</g>';
+for(let layer=0;layer<2;layer++){
+ let d='M188 233';
+ for(let x=190;x<=550;x+=2){
+ let t=(x-190)/360,y=233-78*Math.pow(t,.85)-39*Math.exp(-(((x-410)/66)**2))+Math.cos(x/16)*t*8+layer*32*t;
+ d+='L'+x+' '+y;
+ for(let i=0;i<4;i++)circle(x+rand()*7,y-t*rand()*20,rand()*5*t+.35,layer?ink:mid,.65);
+ }
+ path(d+'V233Z',layer?ink:mid,.96,true);
+}
+for(let i=0;i<130;i++){
+ let x=292+rand()*251,y=234+rand()*54;
+ path('M'+x+' '+y+'h'+(rand()*26),ink,.44*(1-(y-234)/54),false,rand()*2)
+}
+path('M-2 237Q50 201 103 221L194 238Z',ink,.7,true);
+for(let j=0;j<120;j++){let x=rand()*134;circle(x,219+Math.pow((x-64)/14,2)*.83-rand()*11,rand()*4,ink,.7)}
+// Boat, canopy, oar
+s+='<g transform="translate(189 275)"><path fill="'+ink+'" d="M-45 -8Q-12 1 41 -6L32 1H-34Z M-20 -6Q-15 -24 9 -16L16 -6H10L4 -13H-9L-15 -5Z"/>';
+path('M-26 -4l-1 -15m-5 6 7 -4 5 6m-5 -2 -29 20M-16 -9h26',ink,1,false,1.7);
+circle(-27,-22,2.9,ink,1);
+for(let j=0;j<28;j++)path('M'+(-36+rand()*50)+' '+(3+rand()*11)+'h'+(rand()*23),ink,.34,false,.7);
+s+='</g></g></svg>';
+document.getElementById('lake').innerHTML=s;
+}
+render();new MutationObserver(render).observe(document.documentElement,{attributeFilter:['data-mode']});
+})();
+
+const root=document.documentElement, get=id=>document.getElementById(id);
+function save(k,v){try{localStorage.setItem(k,v)}catch{}}
+function sync(){
+ root.lang=root.dataset.lang==='zh'?'zh-CN':'en';
+ document.querySelector('#mode use').setAttribute('href',root.dataset.mode==='dark'?'#i-sun':'#i-moon');
+}
+sync();
+get('mode').onclick=()=>{root.dataset.mode=root.dataset.mode==='dark'?'light':'dark';save('mode',root.dataset.mode);sync()};
+get('language').onclick=()=>{
+ const current=[...document.querySelectorAll('main>section')].filter(s=>s.getBoundingClientRect().top<150).pop();
+ const dy=current?.getBoundingClientRect().top;
+ root.dataset.lang=root.dataset.lang==='zh'?'en':'zh';save('lang',root.dataset.lang);sync();
+ if(current)window.scrollBy({top:current.getBoundingClientRect().top-dy,behavior:'instant'});
+};
+for(const btn of document.querySelectorAll('[aria-controls]')){
+ btn.onclick=()=>{
+  const p=get(btn.getAttribute('aria-controls')),opening=p.hidden;
+  btn.closest('article').querySelectorAll('[aria-controls]').forEach(b=>{b.setAttribute('aria-expanded','false');get(b.getAttribute('aria-controls')).hidden=true});
+  p.hidden=!opening;btn.setAttribute('aria-expanded',String(opening))
+ }
+}
+for(const btn of document.querySelectorAll('.copy')){
+ btn.onclick=async()=>{
+  const pre=get(btn.dataset.copy), original=btn.innerHTML;
+  let ok=false;
+  try{await navigator.clipboard.writeText(pre.innerText);ok=true}catch{
+   const sel=window.getSelection();sel.removeAllRanges();sel.selectAllChildren(pre);
+   try{ok=document.execCommand('copy')}catch{}
+   if(ok)sel.removeAllRanges();
+  }
+  btn.disabled=true;btn.setAttribute('aria-live','polite');
+  btn.textContent=root.lang==='en'?(ok?'Copied ✓':'Selected · Copy manually'):(ok?'已复制 ✓':'已选中，请手动复制');
+  setTimeout(()=>{btn.innerHTML=original;btn.disabled=false},1800);
+ }
+}
+const tabs=[...document.querySelectorAll('nav a')];
+function position(){
+ let active=tabs.filter(t=>get(t.hash.slice(1)).getBoundingClientRect().top<=155).pop()||tabs[0];
+ if(window.innerHeight+window.scrollY>=document.body.scrollHeight-3)active=tabs[tabs.length-1];
+ tabs.forEach(t=>{t.classList.toggle('current',t===active);if(t===active)t.setAttribute('aria-current','location');else t.removeAttribute('aria-current')})
+}
+addEventListener('scroll',position,{passive:true});addEventListener('resize',position);position();
+
+</script></body></html>
